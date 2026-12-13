@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">ResumeAI</div>
+        <span class="nav-text">Smart Career Assistant</span>
+    </nav>
+
+    <section class="hero">
+        <span class="tag">AI POWERED RESUME ANALYSIS</span>
+
+        <h1>AI Resume Analyzer</h1>
+
+        <p>Analyze your resume, identify missing skills
+           and improve your job readiness.</p>
+    </section>
+
+    <main class="container">
+
+        <div class="card">
+
+            <h2>Analyze Your Resume</h2>
+
+            <form method="POST"
+                  enctype="multipart/form-data">
+
+                <label>Upload Resume (PDF)</label>
+
+                <div class="upload-box">
+                    <input type="file"
+                           name="resume"
+                           id="resume"
+                           accept=".pdf"
+                           required>
+
+                    <p>Maximum file size: 5 MB</p>
+                </div>
+
+                <label for="job_description">
+                    Job Description
+                </label>
+
+                <textarea
+                    name="job_description"
+                    id="job_description"
+                    placeholder="Paste the job description here..."
+                    required></textarea>
+
+                <button type="submit" id="analyzeBtn">
+                    Analyze Resume
+                </button>
+
+            </form>
+
+            {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+            {% endif %}
+
+        </div>
+
+        {% if score is defined %}
+
+        <section class="results">
+
+            <h2>Resume Analysis Report</h2>
+
+            <div class="score-card">
+
+                <h3>Resume Match Score</h3>
+
+                <div class="score">
+                    {{ score }}%
+                </div>
+
+                <progress value="{{ score }}"
+                          max="100"></progress>
+
+                <p>Estimated text similarity score</p>
+
+            </div>
+
+            <div class="skills-grid">
+
+                <div class="skill-card matched">
+
+                    <h3>Matched Skills</h3>
+
+                    {% for skill in matched_skills %}
+                    <span class="skill">
+                        {{ skill }}
+                    </span>
+                    {% else %}
+                    <p>No matching skills found.</p>
+                    {% endfor %}
+
+                </div>
+
+                <div class="skill-card missing">
+
+                    <h3>Missing Skills</h3>
+
+                    {% for skill in missing_skills %}
+                    <span class="skill">
+                        {{ skill }}
+                    </span>
+                    {% else %}
+                    <p>No missing skills detected
+                       from our skill list.</p>
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <div class="skill-card detected">
+
+                <h3>Detected Resume Skills</h3>
+
+                {% for skill in resume_skills %}
+                <span class="skill">
+                    {{ skill }}
+                </span>
+                {% else %}
+                <p>No listed skills detected.</p>
+                {% endfor %}
+
+            </div>
+
+            <div class="card suggestions">
+
+                <h3>Resume Improvement Suggestions</h3>
+
+                <ul>
+                    <li>Include relevant job-specific skills.</li>
+                    <li>Highlight your projects and achievements.</li>
+                    <li>Use clear and professional formatting.</li>
+                    <li>Add measurable achievements.</li>
+                    <li>Only include skills you actually possess.</li>
+                </ul>
+
+            </div>
+
+            <button onclick="window.print()">
+                Download Analysis Report
+            </button>
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        <p>Developed by Vandadi Venkat Sai</p>
+        <p>AI Resume Analyzer | Career Technology</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
